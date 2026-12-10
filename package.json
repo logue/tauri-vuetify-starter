@@ -39,7 +39,7 @@
     "lint": "pnpm --filter frontend lint && pnpm --filter docs lint",
     "preview": "pnpm --filter frontend preview",
     "preview:docs": "pnpm --filter docs preview",
-    "type-check": "pnpm --recursive exec vue-tsc --build --force",
+    "type-check": "pnpm --filter frontend type-check",
     "tauri": "pnpm --filter frontend tauri",
     "prepare": "vp config && (npx --no-install skills --version >/dev/null 2>&1 && npx skills experimental_install --yes || echo '⚠️ skills CLI not available, skipping sync')",
     "postinstall": "pnpm --filter docs nuxt:prepare"
@@ -54,7 +54,7 @@
     "npm-run-all2": "^9.1.0",
     "rimraf": "^6.1.4",
     "sass-embedded": "^1.109.0",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "typescript-eslint": "^8.75.0",
     "vite-plus": "catalog:",
     "yaml-eslint-parser": "^2.1.0"
