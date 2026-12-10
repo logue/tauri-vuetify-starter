@@ -53,7 +53,7 @@ pub fn send_log(level: LogLevel, message: &str) {
         let log_data = serde_json::json!({
             "level": level.as_str(),
             "message": message,
-            "timestamp": jiff::Zoned::now().to_string()
+            "timestamp": jiff::ZonedDateTime::now().to_string()
         });
 
         if let Err(e) = app_handle.emit("log-message", &log_data) {
@@ -77,7 +77,7 @@ pub fn send_log_with_handle(app_handle: &AppHandle, level: LogLevel, message: &s
     let log_data = serde_json::json!({
         "level": level.as_str(),
         "message": message,
-        "timestamp": jiff::Zoned::now().to_string()
+        "timestamp": jiff::ZonedDateTime::now().to_string()
     });
 
     if let Err(e) = app_handle.emit("log-message", &log_data) {
