@@ -3,7 +3,7 @@ name: Deploy Nuxt App to GitHub Pages
 on:
   # masterブランチにプッシュされたときに実行
   push:
-    branches: ["master"]
+    branches: ['master']
   # Actionsタブから手動で実行することも可能にする
   workflow_dispatch:
 
@@ -32,8 +32,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "24" # プロジェクトで使用しているバージョン
-          cache: "pnpm"
+          node-version: '24' # プロジェクトで使用しているバージョン
+          cache: 'pnpm'
           cache-dependency-path: pnpm-lock.yaml
 
       # 4. 依存パッケージをインストール
@@ -56,7 +56,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           # Nuxt3のデフォルト出力先は .output/public
-          path: "docs/.output/public"
+          path: 'docs/.output/public'
 
       # 8. GitHub Pagesにデプロイ
       - name: Deploy to GitHub Pages

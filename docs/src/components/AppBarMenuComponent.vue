@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import useConfigStore from "@/store/ConfigStore";
+import useConfigStore from '@/store/ConfigStore';
 
 const { t } = useI18n();
 /** Config Store */
@@ -25,7 +25,13 @@ const projectUrl = import.meta.env.PROJECT_URL as string | undefined;
   </v-tooltip>
   <v-tooltip :text="t('github_btn')" location="bottom">
     <template #activator="{ props }">
-      <v-btn v-bind="props" icon="mdi-github" variant="plain" :href="projectUrl" target="_blank" />
+      <v-btn
+        v-bind="props"
+        icon="mdi-github"
+        variant="plain"
+        :href="projectUrl"
+        target="_blank"
+      />
     </template>
   </v-tooltip>
 </template>

@@ -42,7 +42,7 @@ opt-level = 3
 windows = { version = "^0.62", features = [
   "Win32_Foundation",
   "Win32_Graphics_Imaging",
-  "Win32_System_Com",
+  "Win32_System_Com"
 ] }
 
 # macOS 固有の最適化

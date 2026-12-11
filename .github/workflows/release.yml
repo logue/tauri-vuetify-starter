@@ -3,7 +3,7 @@ name: Release
 on:
   push:
     tags:
-      - "v*"
+      - 'v*'
   workflow_dispatch:
 
 permissions:
@@ -46,14 +46,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: "macos-latest"
-            args: "--target aarch64-apple-darwin"
-          - platform: "macos-latest"
-            args: "--target x86_64-apple-darwin"
-          - platform: "ubuntu-22.04"
-            args: ""
-          - platform: "windows-latest"
-            args: ""
+          - platform: 'macos-latest'
+            args: '--target aarch64-apple-darwin'
+          - platform: 'macos-latest'
+            args: '--target x86_64-apple-darwin'
+          - platform: 'ubuntu-22.04'
+            args: ''
+          - platform: 'windows-latest'
+            args: ''
 
     runs-on: ${{ matrix.platform }}
     steps:
@@ -62,7 +62,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          node-version: '24'
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
@@ -157,8 +157,8 @@ jobs:
         uses: peter-evans/create-pull-request@v6
         with:
           token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-          commit-message: "Update drop-compress-image to ${{ needs.create-release.outputs.version }}"
-          title: "Update drop-compress-image to ${{ needs.create-release.outputs.version }}"
+          commit-message: 'Update drop-compress-image to ${{ needs.create-release.outputs.version }}'
+          title: 'Update drop-compress-image to ${{ needs.create-release.outputs.version }}'
           body: |
             Automated update of drop-compress-image formula to version ${{ needs.create-release.outputs.version }}
           branch: update-drop-compress-image-${{ needs.create-release.outputs.version }}

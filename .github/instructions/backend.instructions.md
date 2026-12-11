@@ -1,6 +1,6 @@
 ---
-description: "Use when writing Rust code in the backend: adding Tauri commands, error types, logging, date/time handling, or platform-specific code. Covers Tauri v2 patterns, AppError, send_log_with_handle, and module structure."
-applyTo: "backend/src/**"
+description: 'Use when writing Rust code in the backend: adding Tauri commands, error types, logging, date/time handling, or platform-specific code. Covers Tauri v2 patterns, AppError, send_log_with_handle, and module structure.'
+applyTo: 'backend/src/**'
 ---
 
 # Rust Backend Conventions

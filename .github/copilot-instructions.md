@@ -50,7 +50,7 @@ When handling tasks, always check and use relevant skills based on `skills-lock.
 
 - Prefer each skill's `SKILL.md` as the entry point.
 - Use the linked `references/*.md` files when deeper details are required.
-- If skill guidance conflicts with directory-level instructions (`backend/AGENT.md`, `frontend/AGENT.md`, `docs/AGENT.md`), follow the narrower-scope instruction.
+- If skill guidance conflicts with directory-level instructions (`backend/AGENTS.md`, `docs/AGENTS.md`, `.github/instructions/*`), follow the narrower-scope instruction.
 - Do not assume local skill directories exist in a fresh clone.
 - If a required skill is missing locally, suggest opt-in setup commands:
 
@@ -92,8 +92,8 @@ async fn my_command(app: AppHandle, param: String) -> Result<String, String> {
 **Calling Tauri commands**:
 
 ```typescript
-import { invoke } from "@tauri-apps/api/core";
-const result = await invoke<string>("my_command", { param: "value" });
+import { invoke } from '@tauri-apps/api/core';
+const result = await invoke<string>('my_command', { param: 'value' });
 ```
 
 **HTTP requests** — use `unified-network` (already configured), not native `fetch`.

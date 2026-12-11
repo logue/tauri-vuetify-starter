@@ -1,6 +1,6 @@
 ---
-description: "Use when writing Vue 3 components, composables, stores, or TypeScript code in the frontend. Covers Vuetify 4 patterns, Pinia state management, vue-i18n, Tauri API calls, and project-specific conventions."
-applyTo: "frontend/src/**"
+description: 'Use when writing Vue 3 components, composables, stores, or TypeScript code in the frontend. Covers Vuetify 4 patterns, Pinia state management, vue-i18n, Tauri API calls, and project-specific conventions.'
+applyTo: 'frontend/src/**'
 ---
 
 # Frontend Conventions
@@ -13,14 +13,14 @@ applyTo: "frontend/src/**"
 
 ```vue
 <script setup lang="ts">
-import { ref } from "vue";
-import { useI18n } from "vue-i18n";
+import { ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 const { t } = useI18n();
 </script>
 
 <template>
   <v-card>
-    <v-card-title>{{ t("section.title") }}</v-card-title>
+    <v-card-title>{{ t('section.title') }}</v-card-title>
   </v-card>
 </template>
 ```
@@ -32,7 +32,7 @@ Every UI string must exist in **all 6 locale files** (`frontend/src/locales/{en,
 ```typescript
 // In component
 const { t } = useI18n();
-t("mySection.myKey");
+t('mySection.myKey');
 ```
 
 Add corresponding keys to all 6 YAML files before committing.
@@ -40,10 +40,10 @@ Add corresponding keys to all 6 YAML files before committing.
 ## Tauri API Calls
 
 ```typescript
-import { invoke } from "@tauri-apps/api/core";
+import { invoke } from '@tauri-apps/api/core';
 
 // Always type the return value
-const result = await invoke<string>("command_name", { param: "value" });
+const result = await invoke<string>('command_name', { param: 'value' });
 ```
 
 Listen for backend events via `useLogger` composable (already set up in `frontend/src/composables/useLogger.ts`). Avoid calling `listen()` directly in components.
@@ -53,7 +53,7 @@ Listen for backend events via `useLogger` composable (already set up in `fronten
 Use `unified-network`, **not** native `fetch` or `axios`:
 
 ```typescript
-import { createNetwork } from "unified-network";
+import { createNetwork } from 'unified-network';
 ```
 
 ## State Management (Pinia)
@@ -64,10 +64,10 @@ import { createNetwork } from "unified-network";
 | `GlobalStore` | `frontend/src/store/GlobalStore.ts` | Loading, progress, snackbar messages — transient |
 
 ```typescript
-import { useGlobalStore } from "@/store";
+import { useGlobalStore } from '@/store';
 const globalStore = useGlobalStore();
 globalStore.setLoading(true);
-globalStore.setMessage("Done", "green"); // optional color
+globalStore.setMessage('Done', 'green'); // optional color
 ```
 
 ## Composables
@@ -83,10 +83,10 @@ Existing composables:
 ## Notifications
 
 ```typescript
-import { useNotification } from "@/composables/useNotification";
+import { useNotification } from '@/composables/useNotification';
 const notification = useNotification(t);
-notification.success(t("message.done"));
-notification.error(t("message.failed"));
+notification.success(t('message.done'));
+notification.error(t('message.failed'));
 ```
 
 ## pnpm Scoping
@@ -98,6 +98,6 @@ Run frontend-only commands with `pnpm --filter frontend <cmd>`. Never run `pnpm`
 Use `@/` for `frontend/src/` in all imports:
 
 ```typescript
-import { useGlobalStore } from "@/store";
-import MyComponent from "@/components/MyComponent.vue";
+import MyComponent from '@/components/MyComponent.vue';
+import { useGlobalStore } from '@/store';
 ```

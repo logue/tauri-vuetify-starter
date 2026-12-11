@@ -1,9 +1,12 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 /** Project root directory. */
-const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const projectRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '..'
+);
 
 /**
  * Parse .env style content while preserving values that include spaces.
@@ -85,7 +88,9 @@ const main = () => {
   const identifier = env.APP_IDENTIFIER ?? 'com.tauri.vue3.app';
   const appName = env.VITE_APP_NAME ?? 'Tauri Vue3 App';
   const summary = env.APP_SUMMARY ?? 'Modern desktop application template';
-  const description = env.APP_DESCRIPTION ?? 'A modern desktop application built with Tauri v2 and Vue 3';
+  const description =
+    env.APP_DESCRIPTION ??
+    'A modern desktop application built with Tauri v2 and Vue 3';
 
   const frontendPackage = JSON.parse(
     readFileSync(path.join(projectRoot, 'frontend/package.json'), 'utf-8')
@@ -101,14 +106,20 @@ const main = () => {
   tauriConfig.productName = appName;
   tauriConfig.mainBinaryName = appName;
 
-  if (Array.isArray(tauriConfig?.app?.windows) && tauriConfig.app.windows.length > 0) {
+  if (
+    Array.isArray(tauriConfig?.app?.windows) &&
+    tauriConfig.app.windows.length > 0
+  ) {
     tauriConfig.app.windows[0].title = appName;
   }
 
   if (tauriConfig?.bundle) {
     tauriConfig.bundle.shortDescription = summary;
     tauriConfig.bundle.longDescription = description;
-    if (typeof tauriConfig.bundle.publisher !== 'string' || !tauriConfig.bundle.publisher.trim()) {
+    if (
+      typeof tauriConfig.bundle.publisher !== 'string' ||
+      !tauriConfig.bundle.publisher.trim()
+    ) {
       tauriConfig.bundle.publisher = env.AUTHOR_NAME ?? 'Your Name';
     }
   }

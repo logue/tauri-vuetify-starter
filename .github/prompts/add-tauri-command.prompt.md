@@ -1,7 +1,7 @@
 ---
-description: "Add a new Tauri command end-to-end: Rust implementation, main.rs registration, TypeScript invocation, and i18n strings for all 6 locales."
+description: 'Add a new Tauri command end-to-end: Rust implementation, main.rs registration, TypeScript invocation, and i18n strings for all 6 locales.'
 argument-hint: "Command name and what it should do (e.g. 'read_config — read a JSON config file and return its contents')"
-agent: "agent"
+agent: 'agent'
 ---
 
 Add a new Tauri command end-to-end. The command name and purpose are provided in my message.
@@ -34,8 +34,8 @@ If the command returns a structured object, add an interface to the appropriate 
 Show how to invoke the command from the frontend:
 
 ```typescript
-import { invoke } from "@tauri-apps/api/core";
-const result = await invoke<ReturnType>("command_name", { param: value });
+import { invoke } from '@tauri-apps/api/core';
+const result = await invoke<ReturnType>('command_name', { param: value });
 ```
 
 If appropriate, add a composable in `frontend/src/composables/` to encapsulate the call.

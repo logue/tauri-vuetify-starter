@@ -1,139 +1,61 @@
-# AGENT.md
+# AGENTS.md
 
-This file defines repository-wide common rules for AI coding agents.
+Repository-wide rules for AI coding agents. Narrower scope wins on conflict:
+`backend/AGENTS.md`, `docs/AGENTS.md`, `.github/instructions/*` > `.github/copilot-instructions.md` > this file.
 
----
+## Repository
 
-## Scope and Priority
+- Monorepo: `frontend/` (Vue 3 + Vuetify 4, Vite+), `backend/` (Rust 2024 + Tauri v2), `docs/` (Nuxt 4).
+- Package manager: pnpm. Use `vp` for tooling (see the Vite+ section below).
+- Keep the repository template-generic; no product-specific logic.
+- `.env` is the source of truth for app name/version; sync with `vp run @tauri-vuetify-starter/frontend#sync:env` instead of editing version fields.
 
-Use rules in this order:
+## Skills
 
-1. Directory-specific AGENT.md (frontend/, docs/, backend/) when present
-2. Instructions under .github/instructions/\* and .github/copilot-instructions.md
-3. This root AGENT.md
+Load the matching skill before working in an area (registry: `skills-lock.json`).
 
-When rules conflict, prefer the rule with narrower scope.
+| Area                   | Skills                                                                  |
+| ---------------------- | ----------------------------------------------------------------------- |
+| Vue / Vite             | `vue-best-practices`, `create-adaptable-composable`, `vue-debug-guides` |
+| Vuetify / i18n / Pinia | `vuetify-skilld`, `vue-i18n-skilld`, `vue-pinia-best-practices`         |
+| Tests                  | `vue-testing-best-practices`                                            |
+| Tauri / Rust           | `tauri-v2`, `rust-best-practices`                                       |
+| Docs site              | `nuxt`                                                                  |
 
----
+- If a skill is missing locally, suggest `npx skills experimental_install` (or `npx skills add <repo> --skill <name>`) and continue.
+- Never commit skill caches (`.agents/`, `.claude/skills/`).
 
-## Repository Baseline
+## Commands
 
-- Monorepo: frontend (Vue/Vite), backend (Rust/Tauri), docs (Nuxt)
-- Package manager: pnpm only
-- Keep this repository template-generic; do not add product-specific logic
-- .env is the source of truth for app metadata/version; do not manually desync version fields
+| Task                    | Command                                                                 |
+| ----------------------- | ----------------------------------------------------------------------- |
+| Frontend dev / build    | `vp run dev` / `vp run build`                                           |
+| Tauri app dev           | `vp run dev:tauri`                                                      |
+| Type check (vize, TS 7) | `vp run type-check`                                                     |
+| Lint / format / check   | `vp check` (`vp check --fix` to fix), run inside `frontend/` or `docs/` |
+| Tests                   | `vp test`                                                               |
+| Rust                    | `cargo check`, `cargo clippy`, `cargo test`                             |
 
----
+Before finishing: `vp check` (in the changed package) and `vp run type-check` must pass, plus `cargo clippy` for Rust changes.
+Formatter settings live only in the root `vite.config.ts` (`fmt`); do not add `fmt` to package configs.
 
-## Agent Skills Policy (Template)
+## Documentation Comments (Mandatory)
 
-- Do not commit local skill caches/directories (for example: `.agents/`, `.claude/skills/`).
-- Treat `skills-lock.json` as the repository-level skill registry (source, path, and hash metadata).
-- Prefer reproducible, opt-in setup for local environments:
-  - `npx skills list`
-  - `npx skills add <repo-url> --skill <skill-name>`
-  - `npx skills update`
-- If a required skill is not available locally, propose the install command and continue with repository instructions without blocking work.
-- Do not assume local skill files exist in a fresh clone.
+New or modified symbols need English doc comments:
 
----
+- TS/JS: JSDoc on functions, constants and classes (`@param`, `@returns`, `@throws`, `@example` as applicable).
+- Rust: Rustdoc on functions, constants and types (`# Arguments`, `# Returns`, `# Errors`, `# Panics`, `# Examples` as applicable).
 
 ## Downstream App Specification (Fill This Section)
 
-This repository is a template. When it is used for a concrete app, fill in this section first.
+This is a template. When creating a concrete app, fill this in first and align app-specific work with it.
 
-### App Profile
-
-- App name:
-- Domain/business context:
-- Target users:
-- Supported platforms: (Windows/macOS/Linux)
-- Release constraints: (offline support, enterprise policy, etc.)
-
-### Core Features
-
-- Feature 1:
-- Feature 2:
-- Feature 3:
-
-### Functional Requirements
-
-- FR-1:
-- FR-2:
-- FR-3:
-
-### Non-Functional Requirements
-
-- Performance:
-- Security:
-- Accessibility:
-- Localization:
-- Observability/logging:
-
-### Out of Scope
-
-- Explicitly excluded items:
-
-### Project-Specific Decisions
-
-- Naming/domain terms:
-- API/command naming conventions:
-- Storage and data retention policy:
-- Error handling policy:
-
-Rule: Before implementing app-specific features, check this section and align implementation decisions with it.
-
----
-
-## Documentation Comment Rule (Mandatory)
-
-For all generated code, documentation comments in English are mandatory.
-
-### TypeScript / JavaScript
-
-Add JSDoc-compliant comments for generated:
-
-- functions (including exported arrow functions)
-- constants
-- classes
-
-Use tags when applicable:
-
-- @param
-- @returns
-- @throws
-- @example
-
-### Rust
-
-Add Rustdoc comments for generated:
-
-- functions
-- constants
-- types (struct, enum, trait)
-
-Use sections when applicable:
-
-- # Arguments
-- # Returns
-- # Errors
-- # Panics
-- # Examples
-
-This applies to newly created symbols and symbols modified during refactoring.
-
----
-
-## Directory Guides
-
-- frontend/: frontend/AGENT.md
-- docs/: docs/AGENT.md
-- backend/: backend/AGENT.md
-
-## Linting and formatting
-
-- After making code changes, run `npx oxlint --fix`, then run `npx oxfmt`.
-- Before finishing, run `npx oxlint --deny-warnings --format=agent`.
+- App name / domain / target users:
+- Supported platforms and release constraints:
+- Core features and functional requirements:
+- Non-functional requirements (performance, security, accessibility, localization, logging):
+- Out of scope:
+- Naming, API/command conventions, storage and error-handling policy:
 
 <!--VITE PLUS START-->
 
