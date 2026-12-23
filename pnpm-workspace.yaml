@@ -27,7 +27,3 @@ catalog:
 permissions:
   '@nuxtjs/sitemap':
     skills: true
-
-skills:
-  dirs:
-    - .agents/skills
