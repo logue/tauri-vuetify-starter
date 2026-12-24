@@ -22,7 +22,7 @@ Load the matching skill before working in an area (registry: `skills-lock.json`)
 | Tauri / Rust           | `tauri-v2`, `rust-best-practices`                                       |
 | Docs site              | `nuxt`                                                                  |
 
-- If a skill is missing locally, suggest `npx skills experimental_install` (or `npx skills add <repo> --skill <name>`) and continue.
+- If a skill is missing locally, suggest `pnpm run skills:install` (or `npx skills add <repo> --skill <name>`) and continue.
 - Never commit skill caches (`.agents/`, `.claude/skills/`).
 
 ## Commands

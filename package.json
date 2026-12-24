@@ -41,7 +41,10 @@
     "preview:docs": "pnpm --filter docs preview",
     "type-check": "pnpm --filter frontend type-check",
     "tauri": "pnpm --filter frontend tauri",
-    "prepare": "vp config && (npx --no-install skills --version >/dev/null 2>&1 && npx skills experimental_install --yes || echo '⚠️ skills CLI not available, skipping sync')",
+    "skills:install": "pnpm dlx skills@1.11.0 install --frozen-lockfile",
+    "skills:check": "pnpm dlx skills@1.11.0 check",
+    "skills:update": "pnpm dlx skills@1.11.0 update -p",
+    "prepare": "vp config",
     "postinstall": "pnpm --filter docs nuxt:prepare"
   },
   "devDependencies": {
