@@ -60,6 +60,17 @@ pnpm install
 pnpm run dev:tauri
 ```
 
+### Git hooks
+
+`pnpm install` sets up the Vite+ hooks in `.vite-hooks/`. On commit, `vp check --fix` runs against the staged files.
+
+Clones created before the migration from Husky may still point to `.husky/_`, in which case these hooks do not run. Check with `vp hooks status`, and switch once with:
+
+```bash
+git config --unset core.hooksPath
+vp hooks enable --hooks-dir .vite-hooks
+```
+
 ### Build
 
 ```bash

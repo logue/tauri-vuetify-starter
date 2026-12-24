@@ -39,7 +39,8 @@ const FMT_IGNORE_PATTERNS = [
 /**
  * Workspace root Vite+ configuration.
  *
- * Holds the shared formatter (Oxfmt) settings used by every package.
+ * Holds the shared formatter (Oxfmt) settings used by every package and the
+ * checks run against staged files on commit.
  *
  * @see {@link https://viteplus.dev/guide/}
  */
@@ -89,6 +90,10 @@ export default defineConfig({
         'unknown'
       ]
     }
+  },
+  // Run by `vp staged` from `.vite-hooks/pre-commit`.
+  staged: {
+    '*': 'vp check --fix'
   },
   lint: {
     jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],

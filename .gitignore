@@ -43,7 +43,7 @@ dist/
 # pnpm-workspace.yaml # as you need to commit this file for reproducible builds
 
 # IDE
-.vscode/
+.vscode/*
 !.vscode/extensions.json
 !.vscode/mcp.json
 !.vscode/settings.json
