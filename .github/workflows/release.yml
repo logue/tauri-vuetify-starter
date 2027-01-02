@@ -104,6 +104,8 @@ jobs:
   package-chocolatey:
     needs: [create-release, build-tauri]
     runs-on: windows-latest
+    env:
+      CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_API_KEY }}
     steps:
       - uses: actions/checkout@v4
 
@@ -125,14 +127,16 @@ jobs:
           path: .choco/*.nupkg
 
       - name: Publish to Chocolatey (if secrets configured)
-        if: ${{ secrets.CHOCOLATEY_API_KEY != '' }}
+        if: ${{ env.CHOCOLATEY_API_KEY != '' }}
         shell: pwsh
         run: |
-          choco push .choco/*.nupkg --source https://push.chocolatey.org/ --api-key ${{ secrets.CHOCOLATEY_API_KEY }}
+          choco push .choco/*.nupkg --source https://push.chocolatey.org/ --api-key $env:CHOCOLATEY_API_KEY
 
   package-homebrew:
     needs: [create-release, build-tauri]
     runs-on: macos-latest
+    env:
+      HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -153,7 +157,7 @@ jobs:
           path: .homebrew/*.rb
 
       - name: Create Pull Request to Homebrew Tap
-        if: ${{ secrets.HOMEBREW_TAP_TOKEN != '' }}
+        if: ${{ env.HOMEBREW_TAP_TOKEN != '' }}
         uses: peter-evans/create-pull-request@v6
         with:
           token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
