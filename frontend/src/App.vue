@@ -168,7 +168,7 @@ onMounted(() => {
     </v-snackbar>
   </v-app>
   <teleport to="head">
-    <meta :content="themeColor" name="theme-color" />
+    <meta name="theme-color" :content="themeColor" />
   </teleport>
 </template>
 
@@ -190,8 +190,8 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  box-shadow: inset 0 0 0.5rem rgba(0, 0, 0, 0.1);
   background-color: map.get(settings.$grey, 'lighten-2');
+  box-shadow: inset 0 0 0.5rem rgba(0, 0, 0, 0.1);
 }
 
 ::-webkit-scrollbar-thumb {

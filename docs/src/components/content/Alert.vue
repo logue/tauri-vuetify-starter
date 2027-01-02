@@ -43,8 +43,8 @@ const fallbackTitle = computed(() => {
 <template>
   <v-alert
     class="md-alert"
-    :type="normalizedType"
     :title="title || fallbackTitle"
+    :type="normalizedType"
     :icon="icon || undefined"
     variant="tonal"
     density="comfortable"

@@ -62,8 +62,8 @@ const isMac = navigator.userAgent.includes('Mac');
           <v-spacer />
           <v-btn
             v-if="!isMac"
-            color="primary"
             class="ms-auto"
+            color="primary"
             text="OK"
             @click="isActive.value = false"
           />

@@ -25,25 +25,25 @@ setupSeoMeta();
     tag="section"
     max-width="960"
   >
-    <v-img :src="icon" :alt="appName" class="mb-4" max-height="512" />
+    <v-img class="mb-4" :alt="appName" :src="icon" max-height="512" />
     <v-card-title class="text-h4 text-center pa-3" tag="h2">
       {{ appName }}
     </v-card-title>
-    <v-card-subtitle class="text-center pb-4">{{
-      t('lead.subtitle')
-    }}</v-card-subtitle>
+    <v-card-subtitle class="text-center pb-4">
+      {{ t('lead.subtitle') }}
+    </v-card-subtitle>
     <v-card-text class="text-center">
       <!-- Language Links -->
       <v-chip-group class="flex justify-center mb-6" tag="nav">
         <v-chip
           v-for="lang in languages"
           :key="lang.code"
+          class="block mx-auto"
           :hreflang="lang.code"
           :to="lang.code === 'en' ? '/' : `/${lang.code}`"
           :variant="locale === lang.code ? 'elevated' : 'outlined'"
           :color="locale === lang.code ? 'primary' : 'default'"
           :text="lang.name"
-          class="block mx-auto"
           rel="alternate"
           size="small"
         />
@@ -81,12 +81,12 @@ setupSeoMeta();
     <!-- Primary Download Button (Auto-detected) -->
     <v-card-actions class="justify-center mb-4 d-flex flex-column">
       <v-btn
+        class="px-8 py-4"
         :href="primaryDownload.url"
+        height="100"
         :prepend-icon-color="primaryDownload.iconColor"
         :prepend-icon="primaryDownload.icon"
-        class="px-8 py-4"
         download
-        height="100"
         size="x-large"
         spaced="both"
         stacked
@@ -119,11 +119,11 @@ setupSeoMeta();
                     {{ t('download.windows') }}
                   </v-list-subheader>
                   <v-list-item
+                    title="Windows 10/11 (x64)"
                     :href="downloads.windows.x64"
                     download
                     prepend-icon="mdi-download"
                     subtitle=".msi installer"
-                    title="Windows 10/11 (x64)"
                   />
                 </v-list>
               </v-col>
@@ -135,9 +135,9 @@ setupSeoMeta();
                     {{ t('download.macos') }}
                   </v-list-subheader>
                   <v-list-item
+                    :title="t('download.macos_universal')"
                     :href="downloads.macos.universal"
                     :subtitle="t('download.recommended')"
-                    :title="t('download.macos_universal')"
                     download
                     prepend-icon="mdi-download"
                   />
@@ -158,17 +158,17 @@ setupSeoMeta();
                     title="AppImage (x86_64)"
                   /-->
                   <v-list-item
+                    title=".deb (x86_64)"
                     :href="downloads.linux.x64.deb"
                     download
                     prepend-icon="mdi-download"
                     subtitle="Debian / Ubuntu"
-                    title=".deb (x86_64)"
                   />
                   <v-list-item
+                    title=".rpm (x86_64)"
                     :href="downloads.linux.x64.rpm"
                     prepend-icon="mdi-download"
                     download
-                    title=".rpm (x86_64)"
                     subtitle="Fedora / RHEL / openSUSE"
                   />
                 </v-list>
@@ -188,17 +188,17 @@ setupSeoMeta();
                     title="AppImage (ARM64)"
                   /-->
                   <v-list-item
+                    title=".deb (ARM64)"
                     :href="downloads.linux.arm64.deb"
                     prepend-icon="mdi-download"
                     download
-                    title=".deb (ARM64)"
                     subtitle="Debian / Ubuntu"
                   />
                   <v-list-item
+                    title=".rpm (ARM64)"
                     :href="downloads.linux.arm64.rpm"
                     prepend-icon="mdi-download"
                     download
-                    title=".rpm (ARM64)"
                     subtitle="Fedora / RHEL / openSUSE"
                   />
                 </v-list>
@@ -211,22 +211,22 @@ setupSeoMeta();
   </v-card>
 
   <v-card class="mb-6 bg-transparent" flat tag="section">
-    <v-card-title class="text-h5 text-center" tag="h2">{{
-      t('features.title')
-    }}</v-card-title>
-    <v-card-subtitle class="text-center">{{
-      t('features.subtitle')
-    }}</v-card-subtitle>
+    <v-card-title class="text-h5 text-center" tag="h2">
+      {{ t('features.title') }}
+    </v-card-title>
+    <v-card-subtitle class="text-center">
+      {{ t('features.subtitle') }}
+    </v-card-subtitle>
     <v-card-text>
       <v-row class="mb-5">
         <v-col v-for="item in features" :key="item.key" cols="12" md="4">
           <v-card class="h-100">
             <div class="d-flex align-center justify-center">
               <v-icon
+                class="ma-4 mx-auto w-100"
                 :icon="item.icon"
                 size="64"
                 color="primary"
-                class="ma-4 mx-auto w-100"
               />
             </div>
             <v-card-title class="text-h6 text-center mt-2" tag="h3">

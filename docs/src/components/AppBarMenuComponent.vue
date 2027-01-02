@@ -27,9 +27,9 @@ const projectUrl = import.meta.env.PROJECT_URL as string | undefined;
     <template #activator="{ props }">
       <v-btn
         v-bind="props"
+        :href="projectUrl"
         icon="mdi-github"
         variant="plain"
-        :href="projectUrl"
         target="_blank"
       />
     </template>

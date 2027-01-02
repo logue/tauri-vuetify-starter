@@ -53,7 +53,7 @@ getVersion();
       <v-col cols="12">
         <v-card>
           <v-card-title class="text-h5">
-            <v-icon icon="mdi-application" class="mr-2" />
+            <v-icon class="mr-2" icon="mdi-application" />
             {{ t('main.title') }}
           </v-card-title>
 
@@ -70,11 +70,11 @@ getVersion();
 
             <v-textarea
               v-model="inputText"
-              :label="t('main.input.label')"
+              class="mb-4"
               :placeholder="t('main.input.placeholder')"
+              :label="t('main.input.label')"
               rows="4"
               variant="outlined"
-              class="mb-4"
             />
 
             <v-btn
@@ -88,10 +88,10 @@ getVersion();
 
             <v-textarea
               v-model="outputText"
+              class="mt-4"
               :label="t('main.output.label')"
               rows="4"
               variant="outlined"
-              class="mt-4"
               readonly
             />
           </v-card-text>
@@ -103,40 +103,40 @@ getVersion();
       <v-col cols="12" md="6">
         <v-card>
           <v-card-title>
-            <v-icon icon="mdi-information" class="mr-2" />
+            <v-icon class="mr-2" icon="mdi-information" />
             {{ t('main.features.title') }}
           </v-card-title>
           <v-card-text>
             <v-list density="compact">
               <v-list-item prepend-icon="mdi-vuejs">
-                <v-list-item-title>{{
-                  t('main.features.vue3')
-                }}</v-list-item-title>
+                <v-list-item-title>
+                  {{ t('main.features.vue3') }}
+                </v-list-item-title>
               </v-list-item>
               <v-list-item prepend-icon="mdi-language-typescript">
-                <v-list-item-title>{{
-                  t('main.features.typescript')
-                }}</v-list-item-title>
+                <v-list-item-title>
+                  {{ t('main.features.typescript') }}
+                </v-list-item-title>
               </v-list-item>
               <v-list-item prepend-icon="mdi-material-design">
-                <v-list-item-title>{{
-                  t('main.features.vuetify')
-                }}</v-list-item-title>
+                <v-list-item-title>
+                  {{ t('main.features.vuetify') }}
+                </v-list-item-title>
               </v-list-item>
               <v-list-item prepend-icon="mdi-database">
-                <v-list-item-title>{{
-                  t('main.features.pinia')
-                }}</v-list-item-title>
+                <v-list-item-title>
+                  {{ t('main.features.pinia') }}
+                </v-list-item-title>
               </v-list-item>
               <v-list-item prepend-icon="mdi-translate">
-                <v-list-item-title>{{
-                  t('main.features.i18n')
-                }}</v-list-item-title>
+                <v-list-item-title>
+                  {{ t('main.features.i18n') }}
+                </v-list-item-title>
               </v-list-item>
               <v-list-item prepend-icon="mdi-lightning-bolt">
-                <v-list-item-title>{{
-                  t('main.features.vite')
-                }}</v-list-item-title>
+                <v-list-item-title>
+                  {{ t('main.features.vite') }}
+                </v-list-item-title>
               </v-list-item>
             </v-list>
           </v-card-text>
@@ -146,7 +146,7 @@ getVersion();
       <v-col cols="12" md="6">
         <v-card>
           <v-card-title>
-            <v-icon icon="mdi-cog" class="mr-2" />
+            <v-icon class="mr-2" icon="mdi-cog" />
             {{ t('main.quickstart.title') }}
           </v-card-title>
           <v-card-text>
@@ -392,9 +392,9 @@ zhHant:
 
 <style scoped>
 code {
-  background-color: rgba(0, 0, 0, 0.05);
   padding: 2px 6px;
   border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.05);
   font-family: 'Courier New', monospace;
 }
 </style>

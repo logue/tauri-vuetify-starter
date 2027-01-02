@@ -1,18 +1,18 @@
 <template>
   <v-navigation-drawer
+    class="toc-drawer"
+    width="280"
     permanent
     location="right"
-    width="280"
-    class="toc-drawer"
   >
     <v-list density="compact" nav>
       <v-list-subheader>{{ t('toc') }}</v-list-subheader>
       <v-list-item
         v-for="heading in headings"
         :key="heading.id"
-        :to="`#${heading.id}`"
         :class="`toc-level-${heading.level}`"
         :value="heading.id"
+        :to="`#${heading.id}`"
         :active="activeId === heading.id"
       >
         <v-list-item-title>{{ heading.text }}</v-list-item-title>

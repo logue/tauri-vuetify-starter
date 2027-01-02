@@ -32,8 +32,8 @@ function changeLocale(newLocale: string) {
       <v-list-item
         v-for="lang in availableLocales"
         :key="lang"
-        :active="configStore.locale === lang"
         :title="t(`${lang}`)"
+        :active="configStore.locale === lang"
         @click="changeLocale(lang)"
       />
     </v-list>

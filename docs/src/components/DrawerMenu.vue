@@ -58,9 +58,9 @@ const items: ComputedRef<DrawerMenuItem[]> = computed(() => [
         <!-- Menu Item -->
         <v-list-item
           v-if="!item.items"
+          :title="item.title"
           :disabled="!item.to"
           :prepend-icon="item.icon"
-          :title="item.title"
           :to="item.to"
           link
         />
@@ -69,8 +69,8 @@ const items: ComputedRef<DrawerMenuItem[]> = computed(() => [
           <template #activator="{ props }">
             <v-list-item
               v-bind="props"
-              :prepend-icon="item.icon"
               :title="item.title"
+              :prepend-icon="item.icon"
             />
           </template>
           <!-- Sub menu item -->
@@ -78,9 +78,9 @@ const items: ComputedRef<DrawerMenuItem[]> = computed(() => [
             <v-divider v-if="subItem.title === '-'" />
             <v-list-item
               v-else
+              :title="subItem.title"
               :disabled="!subItem.to"
               :prepend-icon="subItem.icon"
-              :title="subItem.title"
               :to="subItem.to"
               link
             />

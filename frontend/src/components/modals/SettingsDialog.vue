@@ -43,8 +43,8 @@ const isMac = navigator.userAgent.includes('Mac');
               <v-list nav>
                 <v-list-item
                   :title="t('common_options')"
-                  :active="tab === 'common'"
                   value="common"
+                  :active="tab === 'common'"
                   @click="tab = 'common'"
                 />
                 <!-- Additional list items for other settings categories can be added here -->
